@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALLANDRETURN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/callandreturn.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">CALL<span>&</span>RETURN <span>/ signal mirror v2</span></div>
+  <div class="status-row">
+    <span class="status-chip"><span class="status-dot"></span>live</span>
+    <span class="status-chip" id="docCountBadge">0 docs</span>
+    <span class="status-chip" id="seedCountBadge">0 seeded / 0 local</span>
+    <span class="status-chip" id="levelIndicator">level 2 | concept</span>
+  </div>
+</div>
+
+<div class="main">
+  <aside class="corpus-panel">
+    <div class="panel-header">
+      <span class="panel-title">corpus</span>
+      <div class="panel-actions">
+        <button class="panel-action" id="importFilesBtn" type="button">import files</button>
+        <button class="panel-action" id="clearLocalBtn" type="button">clear local</button>
+      </div>
+    </div>
+
+    <div class="panel-note">
+      <span id="seedStatus">Seed manifest not loaded yet.</span>
+      <span id="transportStatus">No model transport configured yet.</span>
+    </div>
+
+    <div class="type-tabs" id="typeTabs"></div>
+
+    <div class="add-doc-form">
+      <div class="form-row">
+        <input class="doc-title-input" id="docTitleInput" placeholder="document title..." maxlength="96">
+        <select class="type-select" id="docTypeSelect" aria-label="Document type"></select>
+      </div>
+      <textarea class="doc-textarea" id="docBodyInput" placeholder="Paste text, notes, profiles, frameworks, journals, or messages here."></textarea>
+      <div class="form-footer">
+        <span class="import-hint">Imports use the selected type. Browser ingestion supports text, Markdown, HTML, and JSON. Seeded docs load from <code>data/corpus/manifest.json</code>.</span>
+        <button class="add-btn" id="addDocBtn" type="button">+ add text</button>
+      </div>
+      <div class="ingest-status" id="ingestStatus">Ready to ingest local text.</div>
+    </div>
+
+    <div class="doc-list" id="docList">
+      <div class="empty-corpus">No documents loaded yet.<br>Import files or add text to shape the voice.</div>
+    </div>
+
+    <input id="fileInput" type="file" hidden multiple accept=".txt,.text,.md,.markdown,.html,.htm,.json">
+  </aside>
+
+  <section class="signal-panel">
+    <div class="level-bar">
+      <span class="level-label">depth</span>
+      <div class="level-track" id="levelTrack"></div>
+      <span class="level-name-display" id="levelNameDisplay">concept</span>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcomeScreen">
+        <div class="welcome-title">CallAndReturn</div>
+        <div class="welcome-sub">
+          A signal mirror that blends a bundled corpus with your local imports.
+          Seeded docs come from the manifest on disk. Imported docs stay in browser storage so the published app remains coherent.
+        </div>
+        <div class="welcome-hint">thinking in public</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-row">
+        <textarea class="signal-input" id="signalInput" placeholder="send your signal..." rows="1"></textarea>
+        <button class="send-btn" id="sendBtn" type="button">return -></button>
+      </div>
+      <div class="input-footer">
+        <span class="input-hint">shift+enter for newline | enter to send</span>
+        <span class="corpus-warning" id="corpusWarning">No corpus loaded. Responses will be generic.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="doc-viewer" id="docViewer">
+  <div class="doc-viewer-inner" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="doc-viewer-header">
+      <div class="doc-viewer-heading">
+        <span class="doc-viewer-title" id="viewerTitle"></span>
+        <span class="doc-viewer-meta" id="viewerMeta"></span>
+      </div>
+      <button class="doc-viewer-close" id="closeViewerBtn" type="button" aria-label="Close document viewer">x</button>
+    </div>
+    <div class="doc-viewer-body" id="viewerBody"></div>
+  </div>
+</div>
+
+<script src="assets/callandreturn.js"></script>
+</body>
+</html>
